@@ -24,6 +24,22 @@ When building ENet under Solaris, you must specify the -lsocket and
 -lnsl parameters to your compiler to ensure that the sockets library
 is linked in.
 
+@section CMakeBuild Building with CMake
+
+Alternatively, ENet can be built from the source tree using the included
+CMakeLists.txt, without first generating the Autotools build system. With
+CMake 3.15 or later, run the following from the source directory:
+
+@code
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release
+cmake --install build --config Release
+@endcode
+
+To use a different installation prefix, pass
+-DCMAKE_INSTALL_PREFIX=/path/to/install when configuring. The installation
+includes the library and the enet header directory.
+
 @section Windows Microsoft Windows
 
 You may simply use the included "enet.lib" or "enet64.lib" static libraries. 
